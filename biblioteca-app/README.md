@@ -72,9 +72,9 @@ Funciones incluidas (M1–M10 de la Etapa 6):
 4. Alta, edición y baja lógica de libros.
 5. Importación y exportación de libros en CSV.
 6. Alta, edición y baja lógica de usuarios.
-7. Registro de préstamos con vencimiento a 14 días.
+7. Registro de préstamos con vencimiento a 14 días y búsqueda de usuario y libro en el formulario.
 8. Registro de devoluciones con observaciones.
-9. Panel de vencidos, por vencer y movimientos recientes.
+9. Panel de vencidos, por vencer y movimientos recientes, con copia de recordatorios.
 10. Reporte básico mensual con exportación a CSV e impresión.
 
 Reglas de negocio implementadas:
@@ -145,13 +145,16 @@ biblioteca-app/
 
 ## Recorrido sugerido para evaluar el MVP
 
-1. Ingresar como **Administrador/a** y revisar el panel de circulación.
-2. En **Circulación**, registrar un préstamo y luego una devolución.
-3. En **Libros**, crear un libro y probar la importación CSV con la plantilla descargable.
-4. En **Usuarios**, crear una cuenta de estudiante y verificar la baja lógica.
-5. En **Reportes**, cambiar el período, exportar el CSV e imprimir el reporte.
-6. Cerrar sesión e ingresar como **Estudiante** para ver el catálogo y los préstamos propios.
-7. Comprobar la persistencia recargando la página.
+1. Ingresar como **Administrador/a** o **Bibliotecario/a** y revisar el panel de circulación.
+2. En **Circulación**, buscar al usuario y al libro desde «Nuevo préstamo», registrar el préstamo
+   y luego una devolución. También se puede iniciar desde la ficha de un libro.
+3. En el panel, revisar **Vencidos y por vencer** y copiar un recordatorio desde la tabla.
+4. En **Libros**, crear un libro y probar la importación CSV con la plantilla descargable.
+5. En **Usuarios**, crear una cuenta de estudiante y verificar la baja lógica.
+6. En **Reportes**, cambiar el período, exportar el CSV e imprimir el reporte.
+7. Cerrar sesión e ingresar como **Estudiante** o **Docente**: buscar un libro en el catálogo,
+   abrir su ficha y comprobar la disponibilidad en **Mis préstamos**.
+8. Comprobar la persistencia recargando la página.
 
 ## Notas técnicas
 
