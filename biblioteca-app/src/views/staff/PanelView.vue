@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   ClipboardList,
   Clock,
+  Copy,
   Library,
   Plus,
   Users,
@@ -23,12 +24,14 @@ import { useAuthStore } from '@/stores/auth'
 import { useBooksStore } from '@/stores/books'
 import { useLoansStore } from '@/stores/loans'
 import { useUsersStore } from '@/stores/users'
+import { useUiStore } from '@/stores/ui'
 import { currentMonthKey, formatDate, humanDueLabel, monthLabel } from '@/utils/dates'
 
 const auth = useAuthStore()
 const books = useBooksStore()
 const loans = useLoansStore()
 const users = useUsersStore()
+const ui = useUiStore()
 
 const modalPrestamo = ref(false)
 const modalDevolucion = ref(false)
@@ -74,6 +77,16 @@ const ultimos = computed(() =>
 function abrirDevolucion(prestamo) {
   prestamoSeleccionado.value = prestamo
   modalDevolucion.value = true
+}
+
+async function copiarRecordatorio(prestamo) {
+  const texto = loans.recordatorio(prestamo)
+  try {
+    await navigator.clipboard.writeText(texto)
+    ui.success('Recordatorio copiado. Ya podés enviarlo por el medio habitual.')
+  } catch {
+    ui.error('No se pudo copiar el recordatorio. Revisá los permisos del navegador.')
+  }
 }
 </script>
 
@@ -199,6 +212,15 @@ function abrirDevolucion(prestamo) {
               <td><EstadoPrestamo :prestamo="prestamo" /></td>
               <td>
                 <div class="cell-actions">
+                  <button
+                    class="btn btn--quiet btn--sm"
+                    type="button"
+                    title="Copiar recordatorio"
+                    @click="copiarRecordatorio(prestamo)"
+                  >
+                    <Copy />
+                    Recordatorio
+                  </button>
                   <button
                     class="btn btn--ghost btn--sm"
                     type="button"
